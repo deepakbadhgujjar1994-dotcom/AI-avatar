@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">YouTube Auto Skip</string>
+    <string name="service_description">Watches only the YouTube app and taps the \"Skip ads\" button when it appears. It does not read or store anything else.</string>
+</resources>
