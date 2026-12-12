@@ -3,6 +3,8 @@ on:
   push:
     paths: ["android-app/**", ".github/workflows/android.yml"]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,3 +22,12 @@ jobs:
         with:
           name: YouTubeAutoSkip-debug-apk
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK as a release (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest app/build/outputs/apk/debug/app-debug.apk \
+            --target "${{ github.sha }}" \
+            --title "Latest APK" \
+            --notes "Debug build of YouTube Auto Skip. Download app-debug.apk on your phone and install it."
